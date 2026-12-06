@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Store</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f3f8ea;--card:#fff;--ink:#1f3320;--mut:#5f7561;--line:#d9e6c8;--acc:#2f8f46;--acc2:#f2b01e;--acc3:#e8590c;--acc-ink:#fff;--ok:#2b8a3e;--hero1:#2f8f46;--hero2:#9bd36a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#111c12;--card:#1b2a1c;--ink:#eef6e6;--mut:#a9c0a6;--line:#2c432d;--acc:#5fcf7a;--acc-ink:#0f1a10;--ok:#7be08f;--hero1:#1f5e2f;--hero2:#4c8a35}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#111c12;--card:#1b2a1c;--ink:#eef6e6;--mut:#a9c0a6;--line:#2c432d;--acc:#5fcf7a;--acc-ink:#0f1a10;--ok:#7be08f;--hero1:#1f5e2f;--hero2:#4c8a35}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hero1);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:linear-gradient(90deg,var(--hero1),var(--hero2));color:#fff;display:flex;align-items:center;gap:10px;padding:12px 16px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+header h1{font:700 19px/1.1 Georgia,"Times New Roman",serif;margin:0;flex:1}
+header small{display:block;font:12px system-ui;opacity:.9;margin-top:2px}
+button,input,textarea{font:inherit;color:inherit}
+button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.p{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:600}
+button.y{background:var(--acc2);color:#3a2a00;border-color:var(--acc2);font-weight:700}
+button.d{color:#e03131}
+button:disabled{opacity:.5;cursor:not-allowed}
+main{max-width:1000px;margin:0 auto;padding:16px}
+.hero{border-radius:20px;padding:26px 20px;margin-bottom:18px;color:#fff;background:linear-gradient(135deg,var(--hero1),var(--hero2) 60%,var(--acc2));position:relative;overflow:hidden}
+.hero h2{font:700 26px/1.15 Georgia,serif;margin:0 0 6px}.hero p{margin:0;opacity:.95}
+.hero .l{position:absolute;right:12px;top:-6px;font-size:70px;opacity:.35;letter-spacing:6px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.badges span{background:rgba(255,255,255,.22);border-radius:999px;padding:3px 11px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 3px 10px rgba(47,143,70,.08)}
+.card:nth-child(4n+1){border-top:5px solid var(--acc)}.card:nth-child(4n+2){border-top:5px solid var(--acc2)}.card:nth-child(4n+3){border-top:5px solid var(--acc3)}.card:nth-child(4n){border-top:5px solid #8e6bd1}
+.card .im{aspect-ratio:1;background:linear-gradient(135deg,#d7efc0,#fbe9a8);display:flex;align-items:center;justify-content:center;font-size:48px}
+.card img{width:100%;height:100%;object-fit:cover}
+.card .b{padding:11px;display:flex;flex-direction:column;gap:4px;flex:1}
+.price{font:700 17px Georgia,serif;color:var(--acc)}.mut{color:var(--mut);font-size:13px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
+.panel b.t{font:700 17px Georgia,serif}
+label{display:block;margin:9px 0 3px;font-size:13px;color:var(--mut)}
+input,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.msg{padding:12px;border-radius:12px;background:var(--line);margin-bottom:12px}
+.ok{color:var(--ok);font-weight:600}
+#cart{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:20;justify-content:flex-end}
+#cart.open{display:flex}
+#cart .sheet{background:var(--bg);width:min(420px,100%);height:100%;overflow:auto;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips button{background:#e8f5e9;border:1px dashed #4caf50;color:#2e7d32;font-size:13px;padding:5px 11px}.chips button:hover{background:#c8e6c9}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chips button{background:#24402a;color:#b5f0c1}}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:20px}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="brand">🌿 Amirdham Herbal Soap<small id="sub">Pure • Natural • Handcrafted</small></h1>
+  <button id="cartBtn" class="y">🛒 Cart (0)</button>
+  <button id="toShop" class="hide">View storefront</button>
+</header>
+<main>
+  <div id="notice"></div>
+
+  <section id="shop">
+    <div class="hero"><div class="l">🌿🌸🍃</div><h2>Herbal soaps made with nature's goodness</h2>
+      <p>Gentle on skin. Rich in herbs. Delivered to your door.</p>
+      <div class="badges"><span>🌱 100% herbal</span><span>🧼 Handmade</span><span>💛 Skin friendly</span></div></div>
+    <div id="grid" class="grid"></div><p id="empty" class="mut hide">Our soaps are arriving soon. Please check back!</p>
+  </section>
+
+  <section id="sell" class="hide">
+    <div class="panel">
+      <b class="t">➕ Add a new soap</b>
+      <label>Name (tap one of your soaps or type a new one)</label>
+      <div class="chips" id="chips"></div>
+      <input id="pn" placeholder="e.g. Sandalwood Soap">
+      <label>Price</label><input id="pp" type="number" min="0" step="0.01">
+      <label>Stock</label><input id="ps" type="number" min="0" step="1" value="10">
+      <label>Description</label><textarea id="pd" rows="3" placeholder="Ingredients, benefits, weight"></textarea>
+      <label>Photo</label><input id="pf" type="file" accept="image/*">
+      <p><button class="p" id="addBtn">Upload product</button> <span id="addMsg" class="mut"></span></p>
+    </div>
+    <div class="panel"><b class="t">🧼 Your products</b><div id="plist"></div></div>
+    <div class="panel"><b class="t">📦 Customer orders</b><div id="olist"></div></div>
+  </section>
+</main>
+<footer>© Amirdham Herbal Soap 🌿</footer>
+
+<div id="cart"><div class="sheet">
+  <div class="row"><b>Your cart</b><button id="closeCart">Close</button></div>
+  <div id="citems"></div>
+  <div id="checkout" class="hide">
+    <label>Full name</label><input id="cn">
+    <label>Phone</label><input id="cph">
+    <label>Delivery address</label><textarea id="ca" rows="3"></textarea>
+    <p><button class="p" id="placeBtn" style="width:100%">Place order</button></p>
+    <div id="cmsg"></div>
+  </div>
+</div></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>"$"+Number(n||0).toFixed(2);
+let db=null,assets=null,uid=null,statuses={},isOwner=false,products=[],orders=[],cart={};
+try{cart=JSON.parse(localStorage.getItem("cart")||"{}")}catch(e){}
+const saveCart=()=>{try{localStorage.setItem("cart",JSON.stringify(cart))}catch(e){}};
+
+const wantSeller=()=>location.hash==="#seller";
+function route(){
+  const sv=wantSeller()&&isOwner;
+  $("#shop").classList.toggle("hide",wantSeller());
+  $("#sell").classList.toggle("hide",!sv);
+  $("#cartBtn").classList.toggle("hide",wantSeller());
+  $("#toShop").classList.toggle("hide",!wantSeller());
+  $("#sub").textContent=wantSeller()?"Seller panel":"Pure • Natural • Handcrafted";
+  $("#notice").innerHTML=(wantSeller()&&!isOwner)?'<div class="msg">This page is for the shop owner only. Please sign in as the owner.</div>':"";
+}
+window.addEventListener("hashchange",route);
+$("#toShop").onclick=()=>{location.hash=""};
+
+function renderShop(){
+  const g=$("#grid");g.innerHTML="";
+  $("#empty").classList.toggle("hide",products.length>0);
+  products.forEach(p=>{
+    const inCart=cart[p.id]||0,out=(p.stock||0)<=0;
+    const d=document.createElement("div");d.className="card";
+    d.innerHTML=`<div class="im">${p.image?`<img src="${esc(p.image)}" alt="">`:"🧼"}</div>
+      <div class="b"><div>${esc(p.name)}</div><div class="price">${money(p.price)}</div>
+      <div class="mut">${esc(p.description)}</div>
+      <div class="mut">${out?"Out of stock":p.stock+" in stock"}</div>
+      <button class="p" ${out||inCart>=p.stock?"disabled":""} data-id="${esc(p.id)}" style="margin-top:auto">Add to cart 🛒</button></div>`;
+    d.querySelector("button").onclick=()=>{cart[p.id]=(cart[p.id]||0)+1;saveCart();renderCart()};
+    g.appendChild(d);
+  });
+}
+function cartTotal(){return Object.entries(cart).reduce((t,[id,q])=>{const p=products.find(x=>x.id===id);return t+(p?p.price*q:0)},0)}
+function renderCart(){
+  const ids=Object.keys(cart).filter(id=>products.some(p=>p.id===id));
+  $("#cartBtn").textContent="Cart ("+ids.reduce((n,id)=>n+cart[id],0)+")";
+  const c=$("#citems");c.innerHTML="";
+  if(!ids.length){c.innerHTML='<p class="mut">Your cart is empty.</p>';$("#checkout").classList.add("hide");renderShop();return}
+  ids.forEach(id=>{
+    const p=products.find(x=>x.id===id),r=document.createElement("div");r.className="row";
+    r.innerHTML=`<div>${esc(p.name)}<div class="mut">${money(p.price)} × ${cart[id]}</div></div>
+      <div><button data-a="-">−</button> <button data-a="+">+</button></div>`;
+    r.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+      cart[id]+=b.dataset.a==="+"?1:-1;
+      if(cart[id]>p.stock)cart[id]=p.stock;
+      if(cart[id]<=0)delete cart[id];saveCart();renderCart()});
+    c.appendChild(r);
+  });
+  c.insertAdjacentHTML("beforeend",`<div class="row"><b>Total</b><b>${money(cartTotal())}</b></div>`);
+  $("#checkout").classList.remove("hide");renderShop();
+}
+$("#cartBtn").onclick=()=>$("#cart").classList.add("open");
+$("#closeCart").onclick=()=>$("#cart").classList.remove("open");
+
+$("#placeBtn").onclick=async()=>{
+  const m=$("#cmsg"),name=$("#cn").value.trim(),phone=$("#cph").value.trim(),addr=$("#ca").value.trim();
+  if(!name||!phone||!addr){m.innerHTML='<p class="mut">Please fill in name, phone and address.</p>';return}
+  if(!db){m.innerHTML='<p class="mut">Ordering needs a signed-in viewer. Please sign in to claude.ai and reopen this page.</p>';return}
+  const items=Object.entries(cart).map(([id,q])=>{const p=products.find(x=>x.id===id);return p&&{id,name:p.name,price:p.price,qty:q}}).filter(Boolean);
+  const id=(crypto.randomUUID?crypto.randomUUID():String(Date.now())).slice(0,12);
+  try{
+    const ref=db.collection("orders").doc(uid),snap=await ref.get();
+    const prev=snap.exists?(snap.data().list||[]):[];
+    await ref.set({list:[...prev,{id,items,total:cartTotal(),customer:name,phone,address:addr,created:Date.now()}]});
+    cart={};saveCart();renderCart();
+    $("#checkout").classList.add("hide");
+    $("#citems").innerHTML=`<p class="ok">✅ Order placed! Reference: ${esc(id)}</p><p class="mut">The seller will contact you on ${esc(phone)}.</p>`;
+  }catch(e){m.innerHTML='<p class="mut">Could not place the order: '+esc(e.message||e.code)+'</p>'}
+};
+
+function renderSeller(){
+  const pl=$("#plist");pl.innerHTML=products.length?"":'<p class="mut">Nothing yet.</p>';
+  products.forEach(p=>{
+    const r=document.createElement("div");r.className="row";
+    r.innerHTML=`<div>${esc(p.name)} · ${money(p.price)}<div class="mut">Stock: ${p.stock}</div></div>
+      <div><button data-a="s">Set stock</button> <button class="d" data-a="x">Delete</button></div>`;
+    pl.appendChild(r);
+  });
+  const ol=$("#olist");ol.innerHTML=orders.length?"":'<p class="mut">No orders yet.</p>';
+  orders.forEach(o=>{
+    const r=document.createElement("div");r.className="row";r.style.alignItems="flex-start";
+    r.innerHTML=`<div><b>${esc(o.customer)}</b> · ${money(o.total)} · <span class="mut">${o.shipped?"shipped ✅":"new 🆕"}</span>
+      <div class="mut">${(o.items||[]).map(i=>esc(i.name)+" ×"+i.qty).join(", ")}</div>
+      <div class="mut">${esc(o.phone)} — ${esc(o.address)}</div></div>
+      <button data-a="n">${o.shipped?"Reopen":"Mark shipped"}</button>`;
+    r.querySelector("button").onclick=()=>db.collection("status").doc(o.id).set({shipped:!o.shipped});
+    ol.appendChild(r);
+  });
+}
+</script>
+<script>
+/* seller actions (inline editors instead of blocked dialogs) */
+function wireSeller(){
+  const c=$("#chips");
+  ["Sandalwood","Manjistha","Wild Turmeric","Aloe Vera","Rose","Kuppaimeni","Neem"].forEach(n=>{
+    const b=document.createElement("button");b.textContent="🌿 "+n;
+    b.onclick=()=>{$("#pn").value=n+" Soap";$("#pp").focus()};c.appendChild(b);
+  });
+  $("#plist").addEventListener("click",async e=>{
+    const b=e.target.closest("button");if(!b)return;
+    const row=b.closest(".row"),idx=[...$("#plist").children].indexOf(row),p=products[idx];if(!p)return;
+    if(b.dataset.a==="x"){
+      if(b.dataset.sure){await db.collection("products").doc(p.id).delete()}
+      else{b.textContent="Tap again to confirm";b.dataset.sure="1";setTimeout(()=>{b.textContent="Delete";delete b.dataset.sure},3000)}
+    }else if(b.dataset.a==="s"){
+      const inp=document.createElement("input");inp.type="number";inp.min="0";inp.value=p.stock;inp.style.width="80px";
+      b.replaceWith(inp);inp.focus();
+      inp.onchange=()=>db.collection("products").doc(p.id).update({stock:Math.max(0,parseInt(inp.value)||0)});
+    }
+  });
+  $("#addBtn").onclick=async()=>{
+    const m=$("#addMsg"),name=$("#pn").value.trim(),price=parseFloat($("#pp").value),stock=parseInt($("#ps").value)||0;
+    if(!name||isNaN(price)){m.textContent="Name and price are required.";return}
+    m.textContent="Uploading…";
+    try{
+      let image="";const f=$("#pf").files[0];
+      if(f&&assets){image=(await assets.upload(f)).url}
+      const id=(crypto.randomUUID?crypto.randomUUID():String(Date.now())).slice(0,12);
+      await db.collection("products").doc(id).set({name,price,stock,description:$("#pd").value.trim(),image,created:Date.now()});
+      ["pn","pp","pd","pf"].forEach(i=>$("#"+i).value="");m.textContent="Added ✓";
+    }catch(err){m.textContent="Failed: "+(err.message||err.code)}
+  };
+}
+function sortBy(a,k){return a.sort((x,y)=>(y[k]||0)-(x[k]||0))}
+(async()=>{
+  const user=await claude.use("user");isOwner=user?(await user.canEdit()):false;
+  db=await claude.use("db");assets=await claude.use("assets");
+  uid=user?await user.id():null;
+  if(!db||!uid){route();$("#notice").innerHTML+='<div class="msg">Please sign in to claude.ai to see our soaps and order.</div>';return}
+  if(isOwner)wireSeller();route();
+  db.collection("products").onSnapshot(s=>{products=sortBy(s.docs.map(d=>({id:d.id,...d.data()})),"created");renderShop();renderCart();if(isOwner)renderSeller()});
+  if(isOwner){
+    let raw=[];const draw=()=>{orders=sortBy(raw.map(o=>({...o,shipped:!!statuses[o.id]})),"created");renderSeller()};
+    db.collection("orders").onSnapshot(s=>{raw=s.docs.flatMap(d=>d.data().list||[]);draw()});
+    db.collection("status").onSnapshot(s=>{statuses={};s.docs.forEach(d=>statuses[d.id]=d.data().shipped);draw()});
+  }
+})();
+</script>
+</body>
+</html>
